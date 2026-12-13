@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="অতিথির সংখ্যা দিন, বিরিয়ানি, তেহারি, খিচুড়ি বা ভাতের বাজারের ফর্দ ও জনপ্রতি খরচ জেনে নিন।">
+<title>অনুষ্ঠানের জনপ্রতি হিসাব</title>
+<meta name="claude:search" content="অতিথির সংখ্যা দিলে বিরিয়ানি, তেহারি, খিচুড়ি বা ভাতের দাওয়াতের বাজারের ফর্দ ও জনপ্রতি খরচ হিসাব করে। বিয়ে, আকিকা, মিলাদের রান্নার হিসাবের ক্যালকুলেটর।">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+/* one column: questions, then a market slip (bajarer fordo) */
+:root{--bg:#eef3ee;--card:#fff;--fg:#17261f;--muted:#55695e;--line:#cbd9ce;--accent:#0f6b4a;--on:#fff;--hi:#f2b705;--disp:"Baloo Da 2",sans-serif;--body:"Hind Siliguri",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--card:#17261f;--fg:#e8f1ea;--muted:#9db3a6;--line:#2e4438;--accent:#52c497;--on:#08150f;--hi:#f2b705;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--card:#17261f;--fg:#e8f1ea;--muted:#9db3a6;--line:#2e4438;--accent:#52c497;--on:#08150f;--hi:#f2b705;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+main{max-width:640px;margin:auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1{font:800 clamp(28px,8vw,40px)/1.25 var(--disp);margin:0;color:var(--accent)}
+h2{font:600 21px/1.4 var(--disp);margin:0 0 8px}
+p{margin:0}.muted{color:var(--muted);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+label{display:block;font-weight:600;margin-bottom:4px}
+input[type=text],select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+#guests{font:800 32px var(--disp)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px}.checks label{font-weight:400;display:flex;gap:6px;align-items:center}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td:nth-child(2){white-space:nowrap;font-weight:600}
+td input[type=text]{width:78px;padding:5px 7px}
+td:last-child,th:last-child{text-align:right}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;border-top:3px solid var(--hi);padding-top:10px}
+.total b{display:block;font:800 26px var(--disp)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns a,.btns button{font:600 16px var(--body);padding:10px 18px;border-radius:4px;border:2px solid var(--accent);background:var(--accent);color:var(--on);text-decoration:none;cursor:pointer}
+.btns button{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>অনুষ্ঠানের জনপ্রতি হিসাব</h1><p class="muted">কতজন খাবে লিখুন। বাজারের ফর্দ আর জনপ্রতি খরচ বের হয়ে যাবে।</p></header>
+<section class="grid">
+ <div class="full"><label for="guests">অতিথি কতজন?</label><input type="text" inputmode="numeric" id="guests" value="১০০"></div>
+ <div class="full"><label for="menu">মেনু</label><select id="menu"></select></div>
+ <div><label for="eat">খাওয়ার ধরন</label><select id="eat"><option value="0.85">কম</option><option value="1" selected>সাধারণ</option><option value="1.2">বেশি</option></select></div>
+ <div><label for="extra">বাড়তি রাখবেন</label><select id="extra"><option value="0">০%</option><option value="0.05" selected>৫%</option><option value="0.1">১০%</option></select></div>
+ <div class="full checks"><label><input type="checkbox" id="salad" checked>সালাদ</label><label><input type="checkbox" id="borhani">বোরহানি</label><label><input type="checkbox" id="sweet">মিষ্টি</label><label><input type="checkbox" id="water">পানি</label></div>
+</section>
+<section>
+ <h2>বাজারের ফর্দ</h2>
+ <p class="muted">দাম লিখলে খরচ হিসাব হবে। আপনার এলাকার আজকের দর দিন।</p>
+ <table><thead><tr><th>জিনিস</th><th>পরিমাণ</th><th>একক দর (৳)</th><th>খরচ</th></tr></thead><tbody id="rows"></tbody></table>
+ <div style="margin-top:12px"><label for="other">অন্যান্য খরচ (বাবুর্চি, গ্যাস, ডেকোরেটর)</label><input type="text" inputmode="numeric" id="other" placeholder="০"></div>
+ <div class="total"><div>মোট খরচ<b id="total">৳০</b></div><div>জনপ্রতি<b id="per">৳০</b></div></div>
+ <p class="muted" id="missing"></p>
+</section>
+<div class="btns"><a id="wa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে পাঠান</a><button type="button" id="copy">ফর্দ কপি করুন</button></div>
+<section><h2>হিসাবটা কীভাবে হয়</h2>
+<p>প্রতিজন প্রাপ্তবয়স্কের জন্য গড় পরিমাণ ধরে অতিথির সংখ্যা দিয়ে গুণ করা হয়। যেমন চিকেন বিরিয়ানিতে জনপ্রতি ১২৫ গ্রাম পোলাওর চাল আর ২০০ গ্রাম মুরগি। এগুলো আনুমানিক, তাই বাজার করার আগে আপনার বাবুর্চির সাথে মিলিয়ে নিন।</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const bn=n=>n.toLocaleString('bn-BD',{maximumFractionDigits:1});
+const num=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^0-9.]/g,''))||0;
+// [name, per person, unit] ; g and ml are shown as kg and litre
+const M={
+"চিকেন বিরিয়ানি":[["পোলাওর চাল",125,"g"],["মুরগি",200,"g"],["আলু",60,"g"],["পেঁয়াজ",40,"g"],["তেল",25,"ml"],["ঘি",8,"g"],["টক দই",25,"g"],["আদা",5,"g"],["রসুন",3,"g"],["বিরিয়ানি মসলা",5,"g"],["লবণ",6,"g"]],
+"গরুর তেহারি":[["পোলাওর চাল",125,"g"],["গরুর মাংস",120,"g"],["সরিষার তেল",30,"ml"],["পেঁয়াজ",40,"g"],["টক দই",15,"g"],["আদা",5,"g"],["রসুন",3,"g"],["কাঁচা মরিচ",4,"g"],["তেহারি মসলা",4,"g"],["লবণ",6,"g"]],
+"ভুনা খিচুড়ি ও গরুর মাংস":[["চাল",100,"g"],["মুগ ডাল",35,"g"],["গরুর মাংস",130,"g"],["তেল",30,"ml"],["পেঁয়াজ",35,"g"],["আদা",4,"g"],["রসুন",3,"g"],["কাঁচা মরিচ",3,"g"],["গুঁড়া ও গরম মসলা",4,"g"],["লবণ",6,"g"]],
+"সাদা ভাত, মুরগি ও ডাল":[["চাল",130,"g"],["মুরগি",180,"g"],["মসুর ডাল",30,"g"],["আলু",50,"g"],["পেঁয়াজ",35,"g"],["তেল",30,"ml"],["আদা",4,"g"],["রসুন",3,"g"],["গুঁড়া ও গরম মসলা",4,"g"],["লবণ",8,"g"]]};
+const X={salad:[["শসা",40,"g"],["টমেটো",20,"g"],["লেবু",.25,"pc"]],borhani:[["বোরহানির দই",100,"g"]],sweet:[["মিষ্টি",1,"pc"]],water:[["খাবার পানি",500,"ml"]]};
+const U={g:"কেজি",ml:"লিটার",pc:"টি"};
+let price={};try{price=JSON.parse(localStorage.getItem('price'))||{}}catch(e){}
+for(const k in M)$('menu').add(new Option(k,k));
+let list=[];
+function build(){
+ const g=Math.floor(num($('guests').value)),f=g*(1+ +$('extra').value);
+ const items=M[$('menu').value].map(i=>[...i,+$('eat').value]);
+ for(const k in X)if($(k).checked)items.push(...X[k].map(i=>[...i,1]));
+ list=items.map(([name,p,u,m])=>{let q=p*f*m;q=u=="pc"?Math.ceil(q-1e-9):Math.ceil(q/100-1e-9)/10;return{name,q,u}});
+ $('rows').innerHTML=list.map((r,i)=>`<tr><td>${r.name}</td><td>${bn(r.q)} ${U[r.u]}</td><td><input type="text" inputmode="decimal" id="p${i}" data-n="${r.name}" aria-label="${r.name} দর" placeholder="/${U[r.u]}" value="${price[r.name]||''}"></td><td id="c${i}"></td></tr>`).join('');
+ calc();
+}
+function calc(){
+ const g=Math.floor(num($('guests').value));let sum=0,miss=0;
+ list.forEach((r,i)=>{const c=r.q*num(price[r.name]||'');r.c=c;sum+=c;if(!c)miss++;$('c'+i).textContent=c?'৳'+bn(Math.round(c)):'–'});
+ sum+=num($('other').value);const t=Math.round(sum),p=g?Math.round(sum/g):0;
+ $('total').textContent='৳'+bn(t);$('per').textContent='৳'+bn(p);
+ $('missing').textContent=miss?`${bn(miss)}টি জিনিসের দাম এখনো মোট খরচে ধরা হয়নি।`:'';
+ const text=`${$('menu').value}, ${bn(g)} জন\n\n`+list.map(r=>`• ${r.name}: ${bn(r.q)} ${U[r.u]}`).join('\n')+(t?`\n\nমোট: ৳${bn(t)}, জনপ্রতি: ৳${bn(p)}`+(miss?' (কিছু জিনিসের দাম বাকি)':''):'');
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(text);$('copy').dataset.t=text;
+}
+['guests','menu','eat','extra','salad','borhani','sweet','water'].forEach(id=>$(id).addEventListener('input',build));
+$('other').addEventListener('input',calc);
+$('rows').addEventListener('input',e=>{price[e.target.dataset.n]=e.target.value;try{localStorage.setItem('price',JSON.stringify(price))}catch(x){}calc()});
+$('copy').onclick=()=>{const b=$('copy'),t=b.dataset.t;navigator.clipboard.writeText(t).then(()=>b.textContent='কপি হয়েছে').catch(()=>b.textContent='কপি হলো না, হোয়াটসঅ্যাপ ব্যবহার করুন')};
+build();
+</script>
+</body>
+</html>
